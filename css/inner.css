@@ -124,7 +124,7 @@ a{color:var(--link);overflow-wrap:break-word;font-weight:600;text-underline-offs
 .msg label{display:block;margin-top:20px;font-weight:700;color:var(--navy)}
 .msg input,.msg textarea{display:block;width:100%;min-height:52px;margin-top:6px;padding:12px 16px;border:1px solid #6d86b3;border-radius:0;background:#fff;color:var(--navy);font:inherit;font-weight:400}
 .msg textarea{resize:vertical}.msg input:focus-visible,.msg textarea:focus-visible{outline-offset:0}
-.msg #msg-tip{margin:10px 0 22px;font-size:1rem}.msg button:disabled{opacity:.6}.msg__out{margin-top:16px;font-weight:700;color:var(--navy)}
+.msg #msg-tip{margin:10px 0 22px;font-size:1rem}.msg button:disabled{opacity:.6}.msg__out{margin-top:16px;font-size:1rem;overflow-wrap:anywhere;font-weight:700;color:var(--navy)}
 /* closing */
 .close{display:grid;grid-template-columns:minmax(0,1.3fr) auto;gap:24px clamp(32px,6vw,96px);align-items:center;background:var(--wash);color:var(--navy);padding:clamp(56px,7vw,104px) var(--pad)}
 .close h2{font-size:clamp(2.3rem,4.4vw,4.2rem);line-height:1.08}.close .lead{margin-top:18px;max-width:32em}
