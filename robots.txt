@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://silverblueconnections.com/sitemap.xml
