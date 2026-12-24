@@ -11,12 +11,12 @@
     const open = all.find(d => d.open);
     if (open) { open.open = false; open.querySelector('summary').focus(); } else if (nav.classList.contains('open')) { show(false); btn.focus(); }
   });
-  const hover = matchMedia('(min-width:1201px) and (hover:hover) and (pointer:fine)');
+  const hover = matchMedia('(min-width:1241px) and (hover:hover) and (pointer:fine)');
   all.forEach(d => {
     d.addEventListener('pointerenter', e => { if (!hover.matches || e.pointerType !== 'mouse') return; clearTimeout(timer); timer = setTimeout(() => all.forEach(x => { x.open = x === d; }), all.some(x => x.open && x !== d) ? 220 : 0); });
     d.addEventListener('pointerleave', e => { if (hover.matches && e.pointerType === 'mouse') { clearTimeout(timer); timer = setTimeout(shut, 320); } });
     // A mouse click must not close the menu that hovering just opened; the keyboard (detail 0) still toggles it.
     d.querySelector('summary').addEventListener('click', e => { if (hover.matches && e.detail && e.pointerType === 'mouse') { e.preventDefault(); d.open = true; } });
   });
-  matchMedia('(max-width:1200px)').addEventListener('change', () => { shut(); show(false); });
+  matchMedia('(max-width:1240px)').addEventListener('change', () => { shut(); show(false); });
 })();
