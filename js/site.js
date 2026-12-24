@@ -67,7 +67,7 @@ document.querySelectorAll('.msg').forEach(form => form.addEventListener('submit'
   try {
     const r = await fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(form))) });
     if (!r.ok) throw new Error(r.status);
-    form.reset(); out.textContent = "Thank you. Your message was sent, and we'll be in touch.";
+    form.reset(); out.textContent = "Thank you. Your message was sent, and we’ll be in touch.";
   } catch { out.textContent = 'Your message was not sent. Please call 216-282-7438 or email office@silverblueconnections.com.'; }
   btn.disabled = false;
 }));
