@@ -60,14 +60,10 @@ document.querySelectorAll('.video').forEach(b => b.addEventListener('click', () 
   box.className = 'video'; box.append(f); b.replaceWith(box);
 }, { once: true }));
 
-document.querySelectorAll('.msg').forEach(form => form.addEventListener('submit', async e => {
+document.querySelectorAll('.msg').forEach(form => form.addEventListener('submit', e => {
   e.preventDefault();
-  const out = form.querySelector('.msg__out'), btn = form.querySelector('button');
-  btn.disabled = true; out.textContent = 'Sending...';
-  try {
-    const r = await fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(form))) });
-    if (!r.ok) throw new Error(r.status);
-    form.reset(); out.textContent = "Thank you. Your message was sent, and we’ll be in touch.";
-  } catch { out.textContent = 'Your message was not sent. Please call 216-282-7438 or email office@silverblueconnections.com.'; }
-  btn.disabled = false;
+  const f = Object.fromEntries(new FormData(form));
+  const body = `${f.message}\n\nName: ${f.name}\nPhone: ${f.phone}\nEmail: ${f.email}`.replace(/\r?\n/g, '\r\n');
+  location.href = `${form.action}?subject=${encodeURIComponent('Website message from ' + f.name)}&body=${encodeURIComponent(body)}`;
+  form.querySelector('.msg__out').textContent = `Your email should now be open with the message filled in. Press Send there to finish. If it did not open, call 216-282-7438 or email ${form.action.slice(7)}.`;
 }));

@@ -4,7 +4,7 @@ Website for Silverblue Connections, the therapy practice of Ahuva Blatter, LPCC,
 
 **Preview:** https://shalom-karr.github.io/silverblueconnections.com/
 
-This is a preview. Search engines are asked not to list it, and the contact form does not send messages here. To reach the practice, call 216-282-7438.
+This is a preview. Search engines are asked not to list it, but the contact form works: it opens your own email with the message filled in, addressed to the practice.
 
 ## What is in this repository
 
