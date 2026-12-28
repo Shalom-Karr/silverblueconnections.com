@@ -1,6 +1,6 @@
 /* Only the older drafts (/design-g and /designs) use this file. The live inner pages use inner.css. */
-@font-face{font-family:Belleza;src:url(/silverblueconnections.com/fonts/belleza.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Figtree;src:url(/silverblueconnections.com/fonts/figtree.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Belleza;src:url(/fonts/belleza.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Figtree;src:url(/fonts/figtree.woff2) format("woff2");font-weight:400 700;font-display:swap}
 :root{--head:Belleza,Optima,sans-serif;--cobalt:#2a5094;--deep:#14285a;--sky:#8fc6f0;--ice:#eaf3fd;--lilac:#c4aeeb;--lilac-pale:#f2edfc;--leaf:#cfe35f;--text:#34436b;--line:#cbdcf1;
 --wrap:1200px;--gap:clamp(20px,4vw,48px);--sec:clamp(64px,8vw,120px)}
 *{box-sizing:border-box}
