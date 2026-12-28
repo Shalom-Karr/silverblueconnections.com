@@ -147,7 +147,7 @@ footer a{color:#fff;font-weight:400;text-decoration:none;display:inline-block;pa
 .top .wrap{align-items:flex-start}.top .logo{flex:none;width:min(190px,50vw)}
 .open .say{width:100%;padding:132px var(--pad) 44px}
 .pic,.pic.tall{min-height:0;background:#f3f8ff}.pic .say,.open.pic .say,.close.pic .say{width:100%;padding:0 var(--pad) 44px;margin-top:calc(var(--shot) - 40px)}
-.pic{--shot:clamp(280px,42vh,420px)}.pic>img{height:var(--shot);bottom:auto}.pic:after,.pic.r:after{transform:none;inset:0 0 auto;height:calc(var(--shot) + 1px);background:linear-gradient(0deg,#f3f8ff 40px,#f3f8ff00 45%)}
+.pic{--shot:clamp(280px,42vh,420px)}.pic>img{height:var(--shot);bottom:auto;transform-origin:50% 100%}.pic:after,.pic.r:after{transform:none;inset:0 0 auto;height:calc(var(--shot) + 1px);background:linear-gradient(0deg,#f3f8ff 40px,#f3f8ff00 45%)}
 .half,.round{grid-template-columns:minmax(0,1fr);min-height:0}
 .half>img{position:static;width:100%;height:320px}
 .round .say{padding-bottom:36px}.round>img{width:calc(100% - var(--pad));height:300px;margin:0 0 44px}
