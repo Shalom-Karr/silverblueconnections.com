@@ -22,11 +22,16 @@ header .mk{display:none}
 @media(min-width:600px) and (max-width:1240px){header .mk{position:relative;z-index:41;display:inline-flex;align-items:center;min-height:48px;margin-left:auto;color:#10264f;font-weight:600;text-decoration:none;white-space:nowrap}header .mk:hover{color:#2a5094}header .mk+.mb{margin-left:18px}}
 @media(max-width:1240px){
 .mb{display:block}.mb,.top .logo,.top>a{position:relative;z-index:41}
-.mn{display:none}.mn summary span{margin-right:auto}.mn.open{display:block;position:fixed;z-index:40;inset:0;margin:0;padding:132px clamp(20px,5vw,48px) 40px;overflow:auto;overscroll-behavior:contain;background:#fff;font-size:1.15rem}
+.mn{display:none}.mn summary span{margin-right:auto}
+/* The first row follows the actual logo height. Only the second row scrolls. */
+.top.menu-open{position:fixed;inset:0;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr);gap:8px 16px;padding-bottom:0;background:#fff}
+.top.menu-open .wrap{display:contents}
+.top.menu-open .mn{display:block;grid-column:1/-1;align-self:stretch;margin:0 -12px;padding:6px 12px 40px;overflow-y:auto;overscroll-behavior:contain;scroll-padding-block:6px;font-size:1.15rem}
+@media(min-width:600px){.top.menu-open{grid-template-columns:minmax(0,1fr) auto auto}.top.menu-open .mb{margin-left:0}}
 .mn details{border-bottom:1px solid #c9d8ee}.mn summary{justify-content:space-between;min-height:60px}.mn ul,.mn details:nth-of-type(n+3) ul{position:static;padding:0 0 16px 16px;box-shadow:none;border-radius:0}.mn li a{padding:12px;white-space:normal}
 .mn .k{display:block;padding:20px 0;font-size:1.3rem}.mn .btn{width:100%;color:#14285a}
 }
-@media(max-width:520px){.mn.open{padding-top:92px}.mn .two{columns:1}}
+@media(max-width:520px){.mn .two{columns:1}}
 @media(prefers-reduced-motion:reduce){.mn *,.mn summary:after{transition:none!important}}
 footer .built{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:0;padding:6px 16px;border:1px solid #ffffff2e;border-radius:99px;background:#ffffff0f;color:#dbe6f6;font-size:.95rem;text-decoration:none;transition:background .2s,color .2s,border-color .2s}
 footer .built:hover,footer .built:focus-visible{background:#ffffff1f;border-color:#ffffff52;color:#fff;text-decoration:none}footer .foot__end .built{margin-top:18px}
