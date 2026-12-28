@@ -31,7 +31,9 @@ Then open http://localhost:8000/. This simple server needs `.html` at the end of
 
 ## Making changes
 
-These files are generated, and each update replaces them. Edits made directly here will be overwritten.
+The files here are the website. Edit them directly. Anything merged into `main` is live about two minutes later.
+
+AI assistants (ChatGPT, Codex, Claude) must read [AGENTS.md](AGENTS.md) first. A website check runs on every proposed change; run it yourself with `python3 .github/check_site.py`.
 
 ## Rights
 
