@@ -60,10 +60,16 @@ document.querySelectorAll('.video').forEach(b => b.addEventListener('click', () 
   box.className = 'video'; box.append(f); b.replaceWith(box);
 }, { once: true }));
 
+document.querySelectorAll('.msg [name=phone]').forEach(p => p.addEventListener('change', () => {
+  if (p.validity.valid && p.value) p.value = p.value.replace(/\D/g, '').slice(-10).replace(/(...)(...)(....)/, '$1-$2-$3');
+}));
+
 document.querySelectorAll('.msg').forEach(form => form.addEventListener('submit', e => {
   e.preventDefault();
   const f = Object.fromEntries(new FormData(form));
   const body = `${f.message}\n\nName: ${f.name}\nPhone: ${f.phone}\nEmail: ${f.email}`.replace(/\r?\n/g, '\r\n');
   location.href = `${form.action}?subject=${encodeURIComponent('Website message from ' + f.name)}&body=${encodeURIComponent(body)}`;
-  form.querySelector('.msg__out').textContent = `Your email should now be open with the message filled in. Press Send there to finish. If it did not open, call 216-282-7438 or email ${form.action.slice(7)}.`;
+  const out = form.querySelector('.msg__out'), [user, host] = form.action.slice(7).split('@');
+  out.textContent = `Your email should now be open with the message filled in. Press Send there to finish. If it did not open, call 216-282-7438 or email ${user}@`;
+  out.append(document.createElement('wbr'), `${host}.`);
 }));

@@ -11,6 +11,13 @@
     const open = all.find(d => d.open);
     if (open) { open.open = false; open.querySelector('summary').focus(); } else if (nav.classList.contains('open')) { show(false); btn.focus(); }
   });
+  // While the phone menu is open, Tab goes round the Close button and the menu's visible links.
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Tab' || !nav.classList.contains('open')) return;
+    const stops = [btn, ...nav.querySelectorAll('a,summary')].filter(x => x.checkVisibility()), i = stops.indexOf(document.activeElement);
+    e.preventDefault();
+    stops[i < 0 ? 0 : (i + (e.shiftKey ? -1 : 1) + stops.length) % stops.length].focus();
+  });
   const hover = matchMedia('(min-width:1241px) and (hover:hover) and (pointer:fine)');
   all.forEach(d => {
     d.addEventListener('pointerenter', e => { if (!hover.matches || e.pointerType !== 'mouse') return; clearTimeout(timer); timer = setTimeout(() => all.forEach(x => { x.open = x === d; }), all.some(x => x.open && x !== d) ? 220 : 0); });
