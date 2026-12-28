@@ -68,6 +68,8 @@ for f, t in pages.items():
             for q in item.get("mainEntity", []) if item.get("@type") == "FAQPage" else []:
                 if plain(q["name"]) not in text:
                     bad(name, f'the question "{q["name"]}" is in the hidden search data but not on the page')
+    if 'aria-label="Breadcrumb"' in t and '"BreadcrumbList"' not in t:
+        bad(name, "the breadcrumbs are missing from the hidden search data (BreadcrumbList)")
     if name == "404.html":
         continue
     if len(re.findall(r"<h1\b", t)) != 1:
